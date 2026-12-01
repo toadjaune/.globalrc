@@ -64,6 +64,7 @@
       - pavucontrol # gui for pulseaudio configuration
       - pulseaudio-utils # provides pactl cli
       - thunderbird # email client
+      - gnome-keyring # keyring used by desktop applications to store secrets
 
       # Language-specific package managers and tooling
       - python3-pip # python deps with pip
