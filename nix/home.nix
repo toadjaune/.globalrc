@@ -31,8 +31,6 @@
   # release notes.
   home.stateVersion = "26.05"; # Please read the comment before changing.
 
-  # The home.packages option allows you to install Nix packages into your
-  # environment.
   home.packages = [
     # # Adds the 'hello' command to your environment. It prints a friendly
     # # "Hello, world!" when run.
@@ -51,17 +49,17 @@
     #   echo "Hello, ${config.home.username}!"
     # '')
 
-    pkgs.deno   # yt-dlp requires it for js challenges and so
+    pkgs.deno # yt-dlp requires it for js challenges and so
     pkgs.yt-dlp # download videos from youtube
 
-    pkgs.vimv   # mass-renaming tool
+    pkgs.vimv # mass-renaming tool
 
-    pkgs.power-profiles-daemon  # we don't need the power-profiles-daemon itself as fedora uses tuned-ppd, but we do need the powerprofilesctl executable
-    pkgs.powertop               # power consumption dashboard
+    pkgs.power-profiles-daemon # we don't need the power-profiles-daemon itself as fedora uses tuned-ppd, but we do need the powerprofilesctl executable
+    pkgs.powertop # power consumption dashboard
 
     # fonts
     pkgs.nerd-fonts.fira-code # nerd-fonts patched FiraCode font, for terminals. Basic reliable font, made by Mozilla.
-    pkgs.monaspace            # very cool monospace fonts with texture healing, and several styles. Not great for terminal, as the icons are smaller, but may be good for IDE ? https://monaspace.githubnext.com/
+    pkgs.monaspace # very cool monospace fonts with texture healing, and several styles. Not great for terminal, as the icons are smaller, but may be good for IDE ? https://monaspace.githubnext.com/
     pkgs.nerd-fonts.monaspace # Same, with nerdfonts glyph patch
 
     # OpenGL programs tend to be broken when installed through home-manager, and need nixGL as a wrapper:
@@ -77,10 +75,12 @@
     pkgs.colmena
   ];
 
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-    "terraform"
-    "packer"
-  ];
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "terraform"
+      "packer"
+    ];
 
   # NB: This is actually required ; without it, fonts are only exposed in ~/.nix-profile/share/fonts/, which is
   #     not sufficient for graphical applications not started from shell to find them.
@@ -127,7 +127,7 @@
   programs.atuin = {
     enable = true;
     enableBashIntegration = false; # don't use atuin with bash
-    enableZshIntegration  = false; # use atuin with zsh, but manually manage the widget
+    enableZshIntegration = false; # use atuin with zsh, but manually manage the widget
     settings = {
       # documentation : https://docs.atuin.sh/configuration/config/
 
