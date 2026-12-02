@@ -14,15 +14,11 @@
       Host *
         Include {{ remote_directory }}/templates/ssh_config
 
-- name: Clone sshrc
-  git:
-    # The original repo (and user) are gone :/
-    # repo:     https://github.com/Russell91/sshrc
-    repo: https://github.com/toadjaune/sshrc
-    dest: "{{ remote_directory }}/sshrc"
-    version: 0.6.2
-    depth: 1
-  tags: online
+# sshrc install is now managed in nix/sshrc.nix
+- name: TOMBSTONE - Remove sshrc clone
+  file:
+    path: "{{ remote_directory }}/sshrc"
+    state: absent
 
 - name: Create sshhome (and sshhome/.sshrc.d) dir for sshrc files
   file:

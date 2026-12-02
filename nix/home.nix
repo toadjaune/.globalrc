@@ -6,6 +6,7 @@
     ./firefox.nix
     ./git.nix
     ./hyprland.nix
+    ./sshrc.nix
     ./sway.nix
     ./tmux.nix
     ./vim.nix
