@@ -21,7 +21,7 @@
     # We directly wrap the alacritty binary, so that we don't need to prefix it at call-time
     # https://github.com/alacritty/alacritty/issues/7631
     # NB: It looks like this slightly (but perceptibly) slows its startup down
-    package = pkgs.writeShellScriptBin "alacritty" "${lib.getExe pkgs.nixgl.nixGLIntel} ${lib.getExe pkgs.alacritty}";
+    package = pkgs.writeShellScriptBin "alacritty" "exec ${lib.getExe pkgs.nixgl.nixGLIntel} ${lib.getExe pkgs.alacritty}";
 
     # File rendered to ~/.config/alacritty/alacritty.toml
     # Config documentation : https://alacritty.org/config-alacritty.html
