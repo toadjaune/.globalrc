@@ -4,7 +4,9 @@
   home.packages = [
     # nix language servers
     # pkgs.nil
-    pkgs.nixd
+    pkgs.nixd         # Nix LSP
+    pkgs.nixfmt       # Nix formatter (one file at a time)
+    pkgs.nixfmt-tree  # Adds a treefmt command that runs nixfmt on all files
   ];
 
   programs.zed-editor = {
