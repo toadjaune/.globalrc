@@ -92,6 +92,9 @@
             "nixd"
             "!nil"
           ];
+          # As of 2026-12-05, it doesn't look like any of the existing nix formatters provide an option to align = symbols in assignments :
+          # * nixfmt: https://github.com/NixOS/nixfmt/blob/master/standard.md#indentation
+          # * alejandra: https://github.com/kamadorueda/alejandra/blob/main/alejandra.toml
           format_on_save = "on";
         };
       };
