@@ -42,33 +42,32 @@
 
       # cf https://code.visualstudio.com/docs/getstarted/settings#_settingsjson
       # Those settings get rendered to ~/.config/VSCodium/User/settings.json, and home-manager makes vscodium reload its configuration
-      userSettings =
-      {
-        "window.zoomLevel"= 1;
+      userSettings = {
+        "window.zoomLevel" = 1;
 
         # Run neovim in a separate process
         # cf https://github.com/vscode-neovim/vscode-neovim#installation
-        "extensions.experimental.affinity"= {
-          "asvetliakov.vscode-neovim"= 1;
+        "extensions.experimental.affinity" = {
+          "asvetliakov.vscode-neovim" = 1;
         };
 
         # Use a patched font for terminal, notably for powerlevel10k
         # https://code.visualstudio.com/docs/terminal/appearance
-        "terminal.integrated.fontFamily"= "FiraCode Nerd Font";
+        "terminal.integrated.fontFamily" = "FiraCode Nerd Font";
 
         # Follow system light/dark theme (org.freedesktop.appearance.color-scheme)
         # https://code.visualstudio.com/docs/getstarted/themes#_auto-switch-based-on-os-color-scheme
         # NB : It's still possible to customize separately light and dark theme
-        "window.autoDetectColorScheme"= true;
+        "window.autoDetectColorScheme" = true;
 
         # Sync open tabs with currently checked-out branch
-        "scm.workingSets.enabled"= true;
+        "scm.workingSets.enabled" = true;
 
         # When saving files; automatically reformat them with configured formatter
-        "editor.formatOnSave"= true;
+        "editor.formatOnSave" = true;
 
         # Replace text on the minimap with rectangles of the same shape. More legible.
-        "editor.minimap.renderCharacters"= false;
+        "editor.minimap.renderCharacters" = false;
 
         # Lanquage-specific configurations
         #"[terraform]": {
@@ -85,15 +84,15 @@
         #    "source.formatAll.terraform": true
         #  };
         #};
-        "[terraform]"= {
-          "editor.defaultFormatter"= "hashicorp.terraform";
-          "editor.formatOnSave"= true;
-          "editor.formatOnSaveMode"= "file";
+        "[terraform]" = {
+          "editor.defaultFormatter" = "hashicorp.terraform";
+          "editor.formatOnSave" = true;
+          "editor.formatOnSaveMode" = "file";
         };
-        "[terraform-vars]"= {
-          "editor.defaultFormatter"= "hashicorp.terraform";
-          "editor.formatOnSave"= true;
-          "editor.formatOnSaveMode"= "file";
+        "[terraform-vars]" = {
+          "editor.defaultFormatter" = "hashicorp.terraform";
+          "editor.formatOnSave" = true;
+          "editor.formatOnSaveMode" = "file";
         };
       };
 

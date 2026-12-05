@@ -17,7 +17,6 @@
     # The nix hyprland package doesn't seem usable outside of NixOS, use the copr fedora package instead
     package = null;
 
-
     # TODO: Migrate to lua configuration
     # https://hypr.land/news/26_lua/
     configType = "hyprlang";
@@ -504,7 +503,7 @@
       # lockscreen
       # TODO: test hyprlock
       # NB: Full comment in sway config
-      $lock_command = swaylock --color 555555 --image "${ config.home.homeDirectory }/.config/sway/lockscreen.*"
+      $lock_command = swaylock --color 555555 --image "${config.home.homeDirectory}/.config/sway/lockscreen.*"
       bind = $mod, $z, exec, $lock_command
       # TODO: Should probably consider hypridle ?
       # NB: I expected the l flag to be unnecessary, but without it, you can briefly see the unlocked screen when re-opening the lid

@@ -11,13 +11,31 @@
       main_bar = {
 
         # "layer"= "top"; # Waybar at top layer
-        "position"= "bottom"; # Waybar position (top|bottom|left|right)
-        "height"= 30; # Waybar height (to be removed for auto height)
+        "position" = "bottom"; # Waybar position (top|bottom|left|right)
+        "height" = 30; # Waybar height (to be removed for auto height)
         # "width"= 1280; # Waybar width
         # Choose the order of the modules
-        "modules-left"= ["sway/workspaces" "sway/mode" "hyprland/workspaces" "hyprland/submap"];
-        "modules-center"= [];
-        "modules-right"= ["tray" "custom/media" "bluetooth" "pulseaudio" "network" "cpu" "memory" "temperature" "backlight" "battery" "power-profiles-daemon" "clock"];
+        "modules-left" = [
+          "sway/workspaces"
+          "sway/mode"
+          "hyprland/workspaces"
+          "hyprland/submap"
+        ];
+        "modules-center" = [ ];
+        "modules-right" = [
+          "tray"
+          "custom/media"
+          "bluetooth"
+          "pulseaudio"
+          "network"
+          "cpu"
+          "memory"
+          "temperature"
+          "backlight"
+          "battery"
+          "power-profiles-daemon"
+          "clock"
+        ];
 
         # Modules configuration
 
@@ -37,126 +55,145 @@
         #     }
         # };
 
-        "sway/mode"= {
-          "format"= "<span style=\"italic\">{}</span>";
+        "sway/mode" = {
+          "format" = "<span style=\"italic\">{}</span>";
         };
-        "hyprland/submap"= {
-          "format"= "<span style=\"italic\">{}</span>";
+        "hyprland/submap" = {
+          "format" = "<span style=\"italic\">{}</span>";
         };
 
-        "tray"= {
+        "tray" = {
           # "icon-size"= 21;
-          "spacing"= 10;
+          "spacing" = 10;
         };
 
-        "clock"= {
+        "clock" = {
           # "timezone"= "America/New_York";
-          "tooltip-format"= "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>";
-          "format"= "{:%Y-%m-%d - %H:%M}";
+          "tooltip-format" = "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>";
+          "format" = "{:%Y-%m-%d - %H:%M}";
           # "format-alt"= "{:%Y-%m-%d}";
         };
 
-        "cpu"= {
-          "format"= "{usage}% ";
-          "tooltip"= false;
+        "cpu" = {
+          "format" = "{usage}% ";
+          "tooltip" = false;
         };
 
-        "memory"= {
-          "format"= "{}% ";
+        "memory" = {
+          "format" = "{}% ";
         };
 
-        "temperature"= {
+        "temperature" = {
           # "thermal-zone"= 2;
           # "hwmon-path"= "/sys/class/hwmon/hwmon2/temp1_input";
-          "critical-threshold"= 80;
+          "critical-threshold" = 80;
           # "format-critical"= "{temperatureC}°C {icon}";
-          "format"= "{temperatureC}°C {icon}";
-          "format-icons"= ["" "" ""];
+          "format" = "{temperatureC}°C {icon}";
+          "format-icons" = [
+            ""
+            ""
+            ""
+          ];
         };
 
-        "backlight"= {
+        "backlight" = {
           # "device"= "acpi_video1";
-          "format"= "{percent}% {icon}";
-          "format-icons"= ["" ""];
+          "format" = "{percent}% {icon}";
+          "format-icons" = [
+            ""
+            ""
+          ];
         };
 
-        "battery"= {
-          "states"= {
+        "battery" = {
+          "states" = {
             # "good"= 95;
-            "warning"= 30;
-            "critical"= 15;
+            "warning" = 30;
+            "critical" = 15;
           };
-          "format"= "{capacity}% {icon}";
-          "format-charging"= "{capacity}% ";
-          "format-plugged"= "{capacity}% ";
-          "format-alt"= "{time} {icon}";
+          "format" = "{capacity}% {icon}";
+          "format-charging" = "{capacity}% ";
+          "format-plugged" = "{capacity}% ";
+          "format-alt" = "{time} {icon}";
           # "format-good"= ""; # An empty format will hide the module
           # "format-full"= "";
-          "format-icons"= ["" "" "" "" ""];
+          "format-icons" = [
+            ""
+            ""
+            ""
+            ""
+            ""
+          ];
         };
 
-        "network"= {
+        "network" = {
           # "interface"= "wlp2*"; # (Optional) To force the use of this interface
-          "format-wifi"= "{essid} ({signalStrength}%) ";
-          "format-ethernet"= "{ipaddr}/{cidr} 🖧";
-          "tooltip-format"= "{ifname} via {gwaddr} 🖧";
-          "format-linked"= "{ifname} (No IP) 🖧";
-          "format-disconnected"= "Disconnected ⚠";
-          "format-alt"= "{ifname}: {ipaddr}/{cidr}";
-          "on-click-right"= "nm-connection-editor";
+          "format-wifi" = "{essid} ({signalStrength}%) ";
+          "format-ethernet" = "{ipaddr}/{cidr} 🖧";
+          "tooltip-format" = "{ifname} via {gwaddr} 🖧";
+          "format-linked" = "{ifname} (No IP) 🖧";
+          "format-disconnected" = "Disconnected ⚠";
+          "format-alt" = "{ifname}: {ipaddr}/{cidr}";
+          "on-click-right" = "nm-connection-editor";
         };
 
-        "pulseaudio"= {
-          "format"= "{volume}% {icon} | {format_source}";
-          "format-muted"= " | {format_source}";
+        "pulseaudio" = {
+          "format" = "{volume}% {icon} | {format_source}";
+          "format-muted" = " | {format_source}";
           # This logo is semantically better; but it's ugly in the current font
           #"format-muted"= "🔇 | {format_source}";
-          "format-bluetooth"= "{volume}% {icon}  | {format_source}";
-          "format-bluetooth-muted"= " {icon}  | {format_source}";
-          "format-source"= "{volume}% ";
-          "format-source-muted"= "";
-          "format-icons"= {
-            "headphone"= "";
-            "hands-free"= "";
-            "headset"= "";
-            "phone"= "";
-            "portable"= "";
-            "car"= "";
-            "default"= ["" ""];
+          "format-bluetooth" = "{volume}% {icon}  | {format_source}";
+          "format-bluetooth-muted" = " {icon}  | {format_source}";
+          "format-source" = "{volume}% ";
+          "format-source-muted" = "";
+          "format-icons" = {
+            "headphone" = "";
+            "hands-free" = "";
+            "headset" = "";
+            "phone" = "";
+            "portable" = "";
+            "car" = "";
+            "default" = [
+              ""
+              ""
+            ];
           };
-          "scroll-step"= 1;
-          "on-click"= "pavucontrol";
-          "ignored-sinks"= ["Easy Effects Sink"];
+          "scroll-step" = 1;
+          "on-click" = "pavucontrol";
+          "ignored-sinks" = [ "Easy Effects Sink" ];
         };
 
-        "bluetooth"= {
-          "format"= " {status}";
-          "format-connected"= " {device_alias}";
-          "format-connected-battery"= " {device_alias} {device_battery_percentage}%";
+        "bluetooth" = {
+          "format" = " {status}";
+          "format-connected" = " {device_alias}";
+          "format-connected-battery" = " {device_alias} {device_battery_percentage}%";
           # "format-device-preference"= [ "device1"; "device2" ]; # preference list deciding the displayed device
-          "tooltip-format"= "{controller_alias}\t{controller_address}\n\n{num_connections} connected";
-          "tooltip-format-connected"= "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}";
-          "tooltip-format-enumerate-connected"= "{device_alias}\t{device_address}";
-          "tooltip-format-enumerate-connected-battery"= "{device_alias}\t{device_address}\t{device_battery_percentage}%";
-          "on-click"= "blueman-manager";
+          "tooltip-format" = "{controller_alias}\t{controller_address}\n\n{num_connections} connected";
+          "tooltip-format-connected" =
+            "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}";
+          "tooltip-format-enumerate-connected" = "{device_alias}\t{device_address}";
+          "tooltip-format-enumerate-connected-battery" =
+            "{device_alias}\t{device_address}\t{device_battery_percentage}%";
+          "on-click" = "blueman-manager";
         };
 
-        "custom/media"= {
-          "format"= "{icon} {}";
-          "return-type"= "json";
-          "max-length"= 40;
-          "format-icons"= {
-            "spotify"= "";
-            "default"= "🎜";
+        "custom/media" = {
+          "format" = "{icon} {}";
+          "return-type" = "json";
+          "max-length" = 40;
+          "format-icons" = {
+            "spotify" = "";
+            "default" = "🎜";
           };
-          "escape"= true;
-          "exec"= "$HOME/.globalrc/mediaplayer.py 2> /dev/null"; # Script in resources folder
+          "escape" = true;
+          "exec" = "$HOME/.globalrc/mediaplayer.py 2> /dev/null"; # Script in resources folder
           # "exec"= "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" # Filter player based on name
         };
 
         "power-profiles-daemon" = {
           "format" = "{icon}";
-          "tooltip-format" = "Power profile: {profile}nCPU driver: {cpu_driver}nPlatform driver: {platform_driver}";
+          "tooltip-format" =
+            "Power profile: {profile}nCPU driver: {cpu_driver}nPlatform driver: {platform_driver}";
           "tooltip" = true;
           "format-icons" = {
             "default" = "";
@@ -168,9 +205,6 @@
 
       };
     };
-
-
-
 
     # This is the default system-installed fedora config as of 2026-07-30
     # It only differs from the default home-manager-installed config by the font settings (which uses a non-monospace font, which I don't like)

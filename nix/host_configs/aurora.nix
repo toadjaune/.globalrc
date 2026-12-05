@@ -1,7 +1,7 @@
 { lib, ... }:
 
 {
-  home.packages = [];
+  home.packages = [ ];
 
   services.kanshi.settings = [
 

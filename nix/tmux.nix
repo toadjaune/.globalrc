@@ -45,7 +45,7 @@
       # However, setting set-clipboard to "on" instead of "external" (the default) makes tmux _also_ accept clipboard write requests from the program inside it
       # (again, via escape sequences), and propagate it both into its own buffer and into the system clipboard.
       # We want that, for behavior consitency between when a program is run with and without tmux.
-      ''set-option -g set-clipboard on''
+      "set-option -g set-clipboard on"
 
       # Emulate scrolling by sending up and down keys if specific commands are running in the pane
       # https://superuser.com/questions/989505/pass-mouse-events-through-tmux
@@ -90,38 +90,38 @@
       # is probably the way to go.
 
       # Use Alt-h and Alt-l to change tab
-      ''bind-key -n M-h prev''
-      ''bind-key -n M-l next''
+      "bind-key -n M-h prev"
+      "bind-key -n M-l next"
 
       # Use Alt-f as default prefix key
-      ''set-option -qg prefix M-f''
+      "set-option -qg prefix M-f"
       # Workaround for Mac, as there's a signle layer for Alt and AltGr (move this to either a build-time or run-time check if using a mac again in the future)
       # set-option -qg prefix C-f
 
       # Movement across panes with awareness of vim splits
       ''
-      bind-key -n C-h if-shell "$is_vim" "send-keys C-h"  "select-pane -L"
-      bind-key -n C-j if-shell "$is_vim" "send-keys C-j"  "select-pane -D"
-      bind-key -n C-k if-shell "$is_vim" "send-keys C-l"  "select-pane -U"
-      bind-key -n C-l if-shell "$is_vim" "send-keys C-l"  "select-pane -R"
-      bind-key -T copy-mode-vi C-h select-pane -L
-      bind-key -T copy-mode-vi C-j select-pane -D
-      bind-key -T copy-mode-vi C-k select-pane -U
-      bind-key -T copy-mode-vi C-l select-pane -R
+        bind-key -n C-h if-shell "$is_vim" "send-keys C-h"  "select-pane -L"
+        bind-key -n C-j if-shell "$is_vim" "send-keys C-j"  "select-pane -D"
+        bind-key -n C-k if-shell "$is_vim" "send-keys C-l"  "select-pane -U"
+        bind-key -n C-l if-shell "$is_vim" "send-keys C-l"  "select-pane -R"
+        bind-key -T copy-mode-vi C-h select-pane -L
+        bind-key -T copy-mode-vi C-j select-pane -D
+        bind-key -T copy-mode-vi C-k select-pane -U
+        bind-key -T copy-mode-vi C-l select-pane -R
       ''
 
       # Copy-paste bindings consistent with vim
       ''
-      bind-key P paste-buffer
-      bind-key -T copy-mode-vi v    send-keys -X begin-selection
-      bind-key -T copy-mode-vi C-v  send-keys -X rectangle-toggle
-      bind-key -T copy-mode-vi y    send-keys -X copy-pipe-and-cancel
+        bind-key P paste-buffer
+        bind-key -T copy-mode-vi v    send-keys -X begin-selection
+        bind-key -T copy-mode-vi C-v  send-keys -X rectangle-toggle
+        bind-key -T copy-mode-vi y    send-keys -X copy-pipe-and-cancel
       ''
 
       ### STYLING ###
 
       # Change the default status bar color, to immediately know whether our configuration is loaded or not
-      ''set -g status-bg blue''
+      "set -g status-bg blue"
     ];
   };
 }

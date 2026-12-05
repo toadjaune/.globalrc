@@ -16,17 +16,17 @@
       pkgs.vimPlugins.vim-sensible
 
       # User interface
-      pkgs.vimPlugins.tabular             # provides :Tab to align text
-      pkgs.vimPlugins.vim-tmux-navigator  # Consistent set of keys to navigate between vim splits and tmux panels
-      pkgs.vimPlugins.vim-airline         # OP statusbar
-      pkgs.vimPlugins.vim-airline-themes  # Associated themes
+      pkgs.vimPlugins.tabular # provides :Tab to align text
+      pkgs.vimPlugins.vim-tmux-navigator # Consistent set of keys to navigate between vim splits and tmux panels
+      pkgs.vimPlugins.vim-airline # OP statusbar
+      pkgs.vimPlugins.vim-airline-themes # Associated themes
 
       # Filesystem access (Tree ...)
       pkgs.vimPlugins.nerdtree
       pkgs.vimPlugins.ctrlp-vim
 
       # Git
-      pkgs.vimPlugins.vim-fugitive  # Access to git commands from Vim
+      pkgs.vimPlugins.vim-fugitive # Access to git commands from Vim
       # pkgs.vimPlugins.vim-git       # Git syntax highlighting -> disabled for now because unfree license
       #
       # 2026-11-05: Disabled because since 7ff22479458f127ba044e25d722600357029bf0b, it causes the git diff preview in COMMIT_EDITMSG to make additions invisible (black-ish on my dark background) instead of green.
@@ -34,10 +34,10 @@
       # pkgs.vimPlugins.vim-gitgutter # Displays signs for git modifications
 
       # Development tools
-      pkgs.vimPlugins.indentLine      # Vertical bars to display indentation with conceal feature
-        # TODO: Try to find a way to keep trailing characters displayed instead of concealing them too (?)
-        # TODO: I'm not actually sure what this even does anymore
-      pkgs.vimPlugins.vim-commentary  # Add a comment operator (gc)
+      pkgs.vimPlugins.indentLine # Vertical bars to display indentation with conceal feature
+      # TODO: Try to find a way to keep trailing characters displayed instead of concealing them too (?)
+      # TODO: I'm not actually sure what this even does anymore
+      pkgs.vimPlugins.vim-commentary # Add a comment operator (gc)
 
       # Better json highlighting ?
       # The only difference I see with native json syntax highlighting is that I can use vim_json_syntax_conceal below

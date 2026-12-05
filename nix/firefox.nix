@@ -1,4 +1,9 @@
-{ config, pkgs, hostSpecificVars, ... }:
+{
+  config,
+  pkgs,
+  hostSpecificVars,
+  ...
+}:
 
 {
   programs.firefox = {

@@ -1,4 +1,10 @@
-{ config, pkgs, lib, hostSpecificVars, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  hostSpecificVars,
+  ...
+}:
 
 {
   # Modern ls replacement
@@ -80,124 +86,126 @@
     #     Which makes sense because it needs to be loaded after compinit, and as late as possible, cf the project README
     syntaxHighlighting = {
       enable = true;
-      highlighters = ["brackets"]; # NB: "main" is always included
+      highlighters = [ "brackets" ]; # NB: "main" is always included
       styles = {
-        unknown-token         = "fg=red,bold";
-        reserved-word         = "fg=yellow";
-        alias                 = "fg=green,bold";
-        builtin               = "fg=green,bold";
-        function              = "fg=green,bold";
-        command               = "fg=green,bold";
-        precommand            = "fg=green";
-        hashed-command        = "fg=green";
-        path                  = "fg=blue,bold";
-        path_prefix           = "fg=blue";
-        path_approx           = "fg=blue,underlined";
-        globbing              = "fg=yellow,underlined";
-        single-hyphen-option  = "fg=purple,bold";
-        double-hyphen-option  = "fg=purple,bold";
-        back-quoted-argument  = "fg=purple,bold";
-        default               = "fg=cyan,bold";
+        unknown-token = "fg=red,bold";
+        reserved-word = "fg=yellow";
+        alias = "fg=green,bold";
+        builtin = "fg=green,bold";
+        function = "fg=green,bold";
+        command = "fg=green,bold";
+        precommand = "fg=green";
+        hashed-command = "fg=green";
+        path = "fg=blue,bold";
+        path_prefix = "fg=blue";
+        path_approx = "fg=blue,underlined";
+        globbing = "fg=yellow,underlined";
+        single-hyphen-option = "fg=purple,bold";
+        double-hyphen-option = "fg=purple,bold";
+        back-quoted-argument = "fg=purple,bold";
+        default = "fg=cyan,bold";
       };
     };
 
     # initContent is the primary way to control the contents of .zshrc, the configuration below will get interleaved with generated configuration from nix options
-    initContent = let
+    initContent =
+      let
 
-    # We rely on a separate template file because :
-    # * This allows proper syntax highlighting when editing it
-    # * It eliminates any escaping collision hell between complex zsh syntax and home-manager string templating
-    atuin_widget_definitions = pkgs.stdenv.mkDerivation {
-      name = "atuin_widget_definitions";
-      # HOME is set to a non-existing path by default (/homeless-shelter), but even this command attempts to generate a config file in $HOME/.config/atuin
-      # So, we set home to the build temp dir, so that the command doesn't fail, even if the generated config file is useless.
-      buildCommand = "HOME=$TMPDIR ${lib.getExe pkgs.atuin} init zsh --disable-ctrl-r --disable-up-arrow --disable-ai > $out";
-    };
+        # We rely on a separate template file because :
+        # * This allows proper syntax highlighting when editing it
+        # * It eliminates any escaping collision hell between complex zsh syntax and home-manager string templating
+        atuin_widget_definitions = pkgs.stdenv.mkDerivation {
+          name = "atuin_widget_definitions";
+          # HOME is set to a non-existing path by default (/homeless-shelter), but even this command attempts to generate a config file in $HOME/.config/atuin
+          # So, we set home to the build temp dir, so that the command doesn't fail, even if the generated config file is useless.
+          buildCommand = "HOME=$TMPDIR ${lib.getExe pkgs.atuin} init zsh --disable-ctrl-r --disable-up-arrow --disable-ai > $out";
+        };
 
-    # zsh-completions plugin
-    # https://github.com/zsh-users/zsh-completions
-    # Adds community-contributed completion scripts for various common utilities that don't natively ship with completion
-    # As of 2026-09-23 with my setup, you can check that this is correctly loaded by looking whether uuidgen has a proper completion
-    # Since we generally consider a program package to be responsible for providing its own completion, we only use this repository as a last-resort fallback, if no other completion was found.
-    zsh_completions_plugin = pkgs.fetchFromGitHub {
-      name = "plugin-zsh-completions";
-      owner = "zsh-users";
-      repo = "zsh-completions";
-      rev = "0.36.0"; # released 2026-03-09, latest as of 2026-09-28
-      sha256 = "sha256-XCSC7DyhfnxzKjtbdsu7/pyw8eoVLPdthEoFZ8rBAyo=";
-    };
+        # zsh-completions plugin
+        # https://github.com/zsh-users/zsh-completions
+        # Adds community-contributed completion scripts for various common utilities that don't natively ship with completion
+        # As of 2026-09-23 with my setup, you can check that this is correctly loaded by looking whether uuidgen has a proper completion
+        # Since we generally consider a program package to be responsible for providing its own completion, we only use this repository as a last-resort fallback, if no other completion was found.
+        zsh_completions_plugin = pkgs.fetchFromGitHub {
+          name = "plugin-zsh-completions";
+          owner = "zsh-users";
+          repo = "zsh-completions";
+          rev = "0.36.0"; # released 2026-03-09, latest as of 2026-09-28
+          sha256 = "sha256-XCSC7DyhfnxzKjtbdsu7/pyw8eoVLPdthEoFZ8rBAyo=";
+        };
 
-    # powerlevel10k plugin
-    # https://github.com/romkatv/powerlevel10k
-    # Modular (and very cool) prompt management plugin
-    # NB: Deprecated. But as of 2026-09-28, the main identified alternative (https://starship.rs/) doesn't have async support, which is absolutely necessary, at the very least for git branch rendering
-    powerlevel10k_plugin = pkgs.fetchFromGitHub {
-      name = "plugin-powerlevel10k";
-      owner = "romkatv";
-      repo = "powerlevel10k";
-      rev = "v1.20.0"; # released 2024-01-26, latest as of 2026-09-28
-      sha256 = "sha256-ES5vJXHjAKw/VHjWs8Au/3R+/aotSbY7PWnWAMzCR8E=";
-    };
+        # powerlevel10k plugin
+        # https://github.com/romkatv/powerlevel10k
+        # Modular (and very cool) prompt management plugin
+        # NB: Deprecated. But as of 2026-09-28, the main identified alternative (https://starship.rs/) doesn't have async support, which is absolutely necessary, at the very least for git branch rendering
+        powerlevel10k_plugin = pkgs.fetchFromGitHub {
+          name = "plugin-powerlevel10k";
+          owner = "romkatv";
+          repo = "powerlevel10k";
+          rev = "v1.20.0"; # released 2024-01-26, latest as of 2026-09-28
+          sha256 = "sha256-ES5vJXHjAKw/VHjWs8Au/3R+/aotSbY7PWnWAMzCR8E=";
+        };
 
-    in lib.mkMerge [
-      # cf https://github.com/nix-community/home-manager/blob/master/modules/programs/zsh/default.nix for default priority values
+      in
+      lib.mkMerge [
+        # cf https://github.com/nix-community/home-manager/blob/master/modules/programs/zsh/default.nix for default priority values
 
-      (lib.mkOrder 100 ''
-        ### begin home-manager VERY early config (lib.mkOrder 100) ###
+        (lib.mkOrder 100 ''
+          ### begin home-manager VERY early config (lib.mkOrder 100) ###
 
-        ${lib.fileContents ./zshrc-100.zsh}
+          ${lib.fileContents ./zshrc-100.zsh}
 
-        ### end home-manager VERY early config (lib.mkOrder 100) ###
-      '')
+          ### end home-manager VERY early config (lib.mkOrder 100) ###
+        '')
 
-      (lib.mkBefore ''
-        ### begin home-manager early config (lib.mkBefore / 500) ###
+        (lib.mkBefore ''
+          ### begin home-manager early config (lib.mkBefore / 500) ###
 
-        # Define atuin widgets (but don't bind them, we do this manually)
-        source ${ atuin_widget_definitions }
+          # Define atuin widgets (but don't bind them, we do this manually)
+          source ${atuin_widget_definitions}
 
-        ${lib.fileContents ./zshrc-500.zsh}
+          ${lib.fileContents ./zshrc-500.zsh}
 
-        # We both need 256 colors support, and a patched font, for p10k to work normally
-        # TODO : the detection logic for the vscode case is probably quite brittle. It seems to work for now, though.
-        if [[ -n $GLOBALRC_256_COLORS && (-n $GLOBALRC_PATCHED_FONT || $TERM_PROGRAM == "vscode") ]]; then
-          # Powerlevel10k, prompt configuration
-          source "${powerlevel10k_plugin}/powerlevel10k.zsh-theme"
-        else
-          # Just load legacy prompt
-          # Load legacy ansible-managed template as a transition mechanism (TODO: migrate)
-          source "$HOME/.globalrc/zsh_prompt.zsh"
-        fi
+          # We both need 256 colors support, and a patched font, for p10k to work normally
+          # TODO : the detection logic for the vscode case is probably quite brittle. It seems to work for now, though.
+          if [[ -n $GLOBALRC_256_COLORS && (-n $GLOBALRC_PATCHED_FONT || $TERM_PROGRAM == "vscode") ]]; then
+            # Powerlevel10k, prompt configuration
+            source "${powerlevel10k_plugin}/powerlevel10k.zsh-theme"
+          else
+            # Just load legacy prompt
+            # Load legacy ansible-managed template as a transition mechanism (TODO: migrate)
+            source "$HOME/.globalrc/zsh_prompt.zsh"
+          fi
 
-        ### end home-manager early config (lib.mkBefore / 500) ###
-      '')
+          ### end home-manager early config (lib.mkBefore / 500) ###
+        '')
 
-      # Priority 550 : recommended by the docs for configuration that specifically needs to run before compinit
+        # Priority 550 : recommended by the docs for configuration that specifically needs to run before compinit
 
-      (lib.mkOrder 570 ''
-        ### begin home-manager compinit (lib.mkOrder 570) ###
+        (lib.mkOrder 570 ''
+          ### begin home-manager compinit (lib.mkOrder 570) ###
 
-        # Load extra completions from zsh-completions plugin
-        # Only add them as a last resort fallback (that's why we modify fpath immediately before compinit)
-        fpath=($fpath ${zsh_completions_plugin}/src)
+          # Load extra completions from zsh-completions plugin
+          # Only add them as a last resort fallback (that's why we modify fpath immediately before compinit)
+          fpath=($fpath ${zsh_completions_plugin}/src)
 
-        # Priority 570 : actual compinit command, when managed by home-manager with completionInit.
-        #                Which we currently don't, but we keep our own compinit declaration at the same priority so that any extra config that adds configuration with this assumption ends up in the right place.
+          # Priority 570 : actual compinit command, when managed by home-manager with completionInit.
+          #                Which we currently don't, but we keep our own compinit declaration at the same priority so that any extra config that adds configuration with this assumption ends up in the right place.
 
-        ${lib.fileContents ./zshrc-570.zsh}
+          ${lib.fileContents ./zshrc-570.zsh}
 
-        ### end home-manager compinit (lib.mkOrder 570) ###
-      '')
+          ### end home-manager compinit (lib.mkOrder 570) ###
+        '')
 
-      (''
-        ### begin home-manager primary config (default / 1000) ###
+        (''
+          ### begin home-manager primary config (default / 1000) ###
 
-        ${lib.fileContents ./zshrc-1000.zsh}
+          ${lib.fileContents ./zshrc-1000.zsh}
 
-        ### end home-manager primary config (default / 1000) ###
-      '')
+          ### end home-manager primary config (default / 1000) ###
+        '')
 
-    ];
+      ];
 
   };
 

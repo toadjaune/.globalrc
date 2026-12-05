@@ -1,14 +1,21 @@
-{ config, pkgs, hostSpecificVars, ... }:
+{
+  config,
+  pkgs,
+  hostSpecificVars,
+  ...
+}:
 
-let xkb_lafayette = pkgs.fetchurl {
-  # https://qwerty-lafayette.org/
-  # TODO:
-  # * Despite what the docs say, it seems sway can't just load this file, find how to fix it
-  # * Installing keyboard layouts is a mess anyway. Heavily document it if we can make it work
-  url = "https://qwerty-lafayette.org/releases/lafayette_linux_v0.9.xkb_custom";
-  name = "lafayette.xkb";
-  hash = "sha256-kRnx85oOZfsXPg0zGn7YGTeLsSHOtZJM27gvgEIaFEY=";
-}; in
+let
+  xkb_lafayette = pkgs.fetchurl {
+    # https://qwerty-lafayette.org/
+    # TODO:
+    # * Despite what the docs say, it seems sway can't just load this file, find how to fix it
+    # * Installing keyboard layouts is a mess anyway. Heavily document it if we can make it work
+    url = "https://qwerty-lafayette.org/releases/lafayette_linux_v0.9.xkb_custom";
+    name = "lafayette.xkb";
+    hash = "sha256-kRnx85oOZfsXPg0zGn7YGTeLsSHOtZJM27gvgEIaFEY=";
+  };
+in
 
 {
   # Configure portal priority order
@@ -19,20 +26,20 @@ let xkb_lafayette = pkgs.fetchurl {
   xdg.portal.config = {
     # "common" generates the ~/.config/xdg-desktop-portal/portals.com file, which is used as a fallback if no desktop-specific file is found.
     # We do NOT want it to be generated AT ALL, otherwise, it will take precedence over ALL distro-level defaults in /usr/share/xdg-desktop-portal/
-    common = {}; # NB: This line is a no-op, and would not actually prevent us from setting anything in there elsewhere, but it helps my brain understand what's happening.
+    common = { }; # NB: This line is a no-op, and would not actually prevent us from setting anything in there elsewhere, but it helps my brain understand what's happening.
     sway = {
       # Use darkman for light/dark theme toggle
       # cf :
       # * https://gitlab.com/WhyNotHugo/darkman/-/issues/60
       # * man portals.conf
-      "org.freedesktop.impl.portal.Settings" = ["darkman"];
+      "org.freedesktop.impl.portal.Settings" = [ "darkman" ];
 
       # We can also do this, it worked fine for a long time
       # https://github.com/emersion/xdg-desktop-portal-wlr/issues/42#issuecomment-1802357796
 
       ### All of this is based on the fedora-provided /usr/share/xdg-desktop-portal/sway-portals.conf
       # Use xdg-desktop-portal-gtk for every portal interface...
-      default = ["gtk"];
+      default = [ "gtk" ];
       # ... except for the ScreenCast, Screenshot and Secret
       "org.freedesktop.impl.portal.ScreenCast" = "wlr";
       "org.freedesktop.impl.portal.Screenshot" = "wlr";
@@ -141,8 +148,8 @@ let xkb_lafayette = pkgs.fetchurl {
       ### Output configuration
 
 
-      output * bg "${ ./assets/${hostSpecificVars.sway_wallpaper} }" fill
-      set $lock_command swaylock --color 555555 --image "${ ./assets/${hostSpecificVars.sway_lockscreen} }"
+      output * bg "${./assets/${hostSpecificVars.sway_wallpaper}}" fill
+      set $lock_command swaylock --color 555555 --image "${./assets/${hostSpecificVars.sway_lockscreen}}"
 
       # Example configuration:
       #
@@ -259,7 +266,7 @@ let xkb_lafayette = pkgs.fetchurl {
       # Basics:
 
           # Start a terminal
-          bindcode $mod+$return exec ${ config.home.homeDirectory }/.nix-profile/bin/alacritty
+          bindcode $mod+$return exec ${config.home.homeDirectory}/.nix-profile/bin/alacritty
 
           # Kill focused window
           bindcode $mod+Shift+$q kill
@@ -837,7 +844,7 @@ let xkb_lafayette = pkgs.fetchurl {
     #   * Loaded via QT_STYLE_OVERRIDE
     # * Qt4 config via trolltech.conf (Qt4 is EoL anyway)
     #
-    QT_QPA_PLATFORMTHEME="xdgdesktopportal";
+    QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
 
   };
 
