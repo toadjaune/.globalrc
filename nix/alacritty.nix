@@ -6,11 +6,22 @@
   programs.alacritty = {
     enable = true;
 
+    # General documentation about wrapper scripts (because I have to put it somewhere):
+    # * It's pretty common to have to / want to wrap programs, the most basic way to do it is with pkgs.writeShellScriptBin
+    #   * cf https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-writeShellScriptBin
+    #     * Difference with pkgs.writeScriptBin is that it automatically adds a shebang
+    #     * Difference with pkgs.writeScript / pkgs.writeShellScript is that it puts the file in a bin subdirectory in the store (same convention as when compiling programs)
+    #       * The bin/ prefix is required for the resulting program to be usable as a package (such as here, or in home.packages)
+    #       * However, if you're making a script that'll only get referenced directly via nix, you can use those to avoid having to use lib.getExe
+    #     * You probably want to use `exec` so that the resulting program gets execve'd (which avoids leaving an intermediate shell process, and makes signal handling, return codes etc handled better)
+    #     * You probably also want to pass along received arguments with $@ (TODO for alacritty and zed)
+    # * TODO: Test wrapProgram https://nixos.org/manual/nixpkgs/unstable/#fun-wrapProgram
+    #
     # OpenGL programs tend to be broken when installed through home-manager, and need nixGL as a wrapper:
     # We directly wrap the alacritty binary, so that we don't need to prefix it at call-time
     # https://github.com/alacritty/alacritty/issues/7631
     # NB: It looks like this slightly (but perceptibly) slows its startup down
-    package = pkgs.writeScriptBin "alacritty" "${lib.getExe pkgs.nixgl.nixGLIntel} ${lib.getExe pkgs.alacritty}";
+    package = pkgs.writeShellScriptBin "alacritty" "${lib.getExe pkgs.nixgl.nixGLIntel} ${lib.getExe pkgs.alacritty}";
 
     # File rendered to ~/.config/alacritty/alacritty.toml
     # Config documentation : https://alacritty.org/config-alacritty.html

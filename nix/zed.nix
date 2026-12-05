@@ -11,10 +11,9 @@
 
   programs.zed-editor = {
     enable = true;
-    # zed uses an OpenGL backend, so, it needs wrapping with nixGL, or it will fail to start (with very little error info)
-    # NB: by default, the binary installed is `zed-editor`, whereas the one installed by the official install script is `zed`
+    # NB: See other usages of nixGLIntel (alacritty and home.nix) for documentation
     # TODO: It looks like this doesn't install it as a "desktop" application
-    package = pkgs.writeScriptBin "zed" "${lib.getExe pkgs.nixgl.nixGLIntel} ${lib.getExe pkgs.zed-editor}";
+    package = pkgs.writeShellScriptBin "zed" "${lib.getExe pkgs.nixgl.nixGLIntel} ${lib.getExe pkgs.zed-editor}";
 
     # NB: It looks like the way the extensions management works is that :
     # * home-manager injects the extension list in the user configuration
