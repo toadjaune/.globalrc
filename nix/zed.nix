@@ -3,7 +3,7 @@
 {
   home.packages = [
     # nix language servers
-    pkgs.nil
+    # pkgs.nil
     pkgs.nixd
   ];
 
@@ -85,6 +85,13 @@
 
       languages = {
         Nix = {
+          # zed is completely okay with running concurrently two language servers for the same language, and will do so with the default config.
+          # Unless we run into a set of mutually exclusive features, we try to consolidate our use in a single language server.
+          # As of 2026-12-05, a (very superficial) research seemed to indicate that nixd was more feature-complete and more actively maintained, so, let's use that for now
+          language_servers = [
+            "nixd"
+            "!nil"
+          ];
           format_on_save = "on";
         };
       };
