@@ -14,14 +14,14 @@
     #       * The bin/ prefix is required for the resulting program to be usable as a package (such as here, or in home.packages)
     #       * However, if you're making a script that'll only get referenced directly via nix, you can use those to avoid having to use lib.getExe
     #     * You probably want to use `exec` so that the resulting program gets execve'd (which avoids leaving an intermediate shell process, and makes signal handling, return codes etc handled better)
-    #     * You probably also want to pass along received arguments with $@ (TODO for alacritty and zed)
+    #     * You probably also want to pass along received arguments with $@
     # * TODO: Test wrapProgram https://nixos.org/manual/nixpkgs/unstable/#fun-wrapProgram
     #
     # OpenGL programs tend to be broken when installed through home-manager, and need nixGL as a wrapper:
     # We directly wrap the alacritty binary, so that we don't need to prefix it at call-time
     # https://github.com/alacritty/alacritty/issues/7631
     # NB: It looks like this slightly (but perceptibly) slows its startup down
-    package = pkgs.writeShellScriptBin "alacritty" "exec ${lib.getExe pkgs.nixgl.nixGLIntel} ${lib.getExe pkgs.alacritty}";
+    package = pkgs.writeShellScriptBin "alacritty" "exec ${lib.getExe pkgs.nixgl.nixGLIntel} ${lib.getExe pkgs.alacritty} $@";
 
     # File rendered to ~/.config/alacritty/alacritty.toml
     # Config documentation : https://alacritty.org/config-alacritty.html

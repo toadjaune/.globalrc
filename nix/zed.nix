@@ -13,7 +13,7 @@
     enable = true;
     # NB: See other usages of nixGLIntel (alacritty and home.nix) for documentation
     # TODO: It looks like this doesn't install it as a "desktop" application
-    package = pkgs.writeShellScriptBin "zed" "exec ${lib.getExe pkgs.nixgl.nixGLIntel} ${lib.getExe pkgs.zed-editor}";
+    package = pkgs.writeShellScriptBin "zed" "exec ${lib.getExe pkgs.nixgl.nixGLIntel} ${lib.getExe pkgs.zed-editor} $@";
 
     # NB: It looks like the way the extensions management works is that :
     # * home-manager injects the extension list in the user configuration
