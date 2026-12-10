@@ -587,6 +587,12 @@ in
           # Update 2026-10-13: We don't seem to need to specify the wayland socket anymore
           bindcode $d exec flatpak run com.discordapp.Discord , mode "default"
 
+          # NB: As of 2026-12-10, using a proper secrets backend is considered experimental, and apparently led to database corruptions.
+          #     We're manually enabling it for now
+          #     Signal asks at first startup if you want to use it or not.
+          #     TODO: Remove once it's enabled by default
+          bindcode $x exec flatpak run --env=SIGNAL_PASSWORD_STORE=gnome-libsecret org.signal.Signal , mode "default"
+
           # back to normal: Escape
           bindcode $escape mode "default"
       }

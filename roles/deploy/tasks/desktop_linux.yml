@@ -98,6 +98,7 @@
 - name: Install flatpak packages
   flatpak:
     name:
+      - org.signal.Signal # Community packaging of the official client (which is only officially distributed as deb or AppImage)
       - com.discordapp.Discord
       # The telegram rpm packages is the one thing that breaks my fedora upgrades every single time. Sandbox that shit and stop bothering me.
       - org.telegram.desktop
