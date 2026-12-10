@@ -408,6 +408,7 @@ in
       assign [class="quassel"]               $ws9
       assign [class="riot"]                  $ws9
       assign [app_id="org.telegram.desktop"] $ws9
+      assign [app_id="org.signal.Signal"]    $ws9
 
       # only works via XWayland
       # assign [class="thunderbird"]  $ws10
