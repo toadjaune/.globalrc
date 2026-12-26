@@ -74,6 +74,7 @@
     pkgs.terraform
     pkgs.packer
     pkgs.colmena
+    pkgs.speedtest-cli # speedtest.net test without having to rely on a browser
   ];
 
   nixpkgs.config.allowUnfreePredicate =
